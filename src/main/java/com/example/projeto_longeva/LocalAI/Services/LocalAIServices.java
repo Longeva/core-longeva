@@ -1,11 +1,7 @@
 package com.example.projeto_longeva.LocalAI.Services;
 
 import com.example.projeto_longeva.LocalAI.LocalAiConfig;
-import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
-import org.springframework.ai.ollama.OllamaChatModel;
-import org.springframework.ai.ollama.api.OllamaApi;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -44,7 +40,7 @@ public class LocalAIServices {
 
 
 
-    public String chat(String message) {
+    public String chatOllama(String message) {
         return ollamaConfig
                 .ollamaChatModel()
                 .call(

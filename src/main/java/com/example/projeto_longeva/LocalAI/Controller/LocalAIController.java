@@ -13,6 +13,6 @@ public class LocalAIController {
 
     @PostMapping
     public String chat(@RequestBody String message) {
-        return localAIServices.chat(message);
+        return localAIServices.chatOllama(message);
     }
 }
