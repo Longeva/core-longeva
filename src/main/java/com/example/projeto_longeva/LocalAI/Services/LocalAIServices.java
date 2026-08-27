@@ -20,10 +20,9 @@ public class LocalAIServices {
             e extrair apenas os elementos essenciais para processamento.
             
             Diretrizes:
-            1. Ignore saudações (ex: "olá", "bom dia"), despedidas e formalidades (a não ser que a mensagem seja apenas uma saudação
-            como "olá, tudo bem?").
-            2. Extraia apenas: Intenção Principal, Entidades-chave e Parâmetros de Ação.
-            3. Retorne o resultado estritamente em formato JSON, sem explicações adicionais.
+            1. Extraia apenas: Intenção Principal, Entidades-chave e Parâmetros de Ação.
+            2. Retorne o resultado estritamente em formato JSON em português brasileiro, sem explicações adicionais.
+            3. Se a mensagem for "oi" ou "olá" seguido de um "tudo bem" considere a intenção como "Saudação"
             
             Formato de Saída:
             {

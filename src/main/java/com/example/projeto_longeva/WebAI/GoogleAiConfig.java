@@ -17,7 +17,7 @@ public class GoogleAiConfig {
     @Bean
     public ChatModel googleGenaiModel() {
         Client genAiClient = Client.builder()
-                .apiKey("***REMOVED***")
+                .apiKey(System.getenv("GOOGLE_GENAI_KEY"))
                 .build();
 
         return new GoogleGenAiChatModel(genAiClient,
