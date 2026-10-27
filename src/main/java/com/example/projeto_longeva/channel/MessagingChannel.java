@@ -1,4 +1,4 @@
-package com.example.projeto_longeva.Messaging;
+package com.example.projeto_longeva.channel;
 
 public interface MessagingChannel {
 

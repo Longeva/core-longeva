@@ -1,20 +1,18 @@
-package com.example.projeto_longeva.Usuario.Model;
+package com.example.projeto_longeva.domain.usuario.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.example.projeto_longeva.domain.contexto.model.Contexto;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
 @Table(name = "usuario")
 @Getter
 @Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class Usuario {
 
     @Id
@@ -30,4 +28,8 @@ public class Usuario {
 
     @Enumerated(EnumType.STRING)
     private EtapaCadastro etapaCadastro;
+
+    @OneToOne
+    @JoinColumn(name = "contexto_id")
+    private Contexto contexto_id;
 }

@@ -1,10 +1,10 @@
-package com.example.projeto_longeva.Usuario.Repository;
+package com.example.projeto_longeva.domain.usuario.repository;
 
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.example.projeto_longeva.Usuario.Model.Usuario;
+import com.example.projeto_longeva.domain.usuario.model.Usuario;
 
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 

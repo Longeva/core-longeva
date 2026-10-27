@@ -1,4 +1,4 @@
-package com.example.projeto_longeva.Telegram;
+package com.example.projeto_longeva.channel.telegram;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -7,14 +7,14 @@ import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import org.telegram.telegrambots.meta.generics.TelegramClient;
 
-import com.example.projeto_longeva.Messaging.MessagingChannel;
+import com.example.projeto_longeva.channel.MessagingChannel;
 
 @Component
 public class TelegramAdapter implements MessagingChannel {
 
     private final TelegramClient telegramClient;
 
-    public TelegramAdapter(@Value("${telegram.bot.token}") String botToken) {
+    public TelegramAdapter(@Value("${TELEGRAM_KEY}") String botToken) {
         this.telegramClient = new OkHttpTelegramClient(botToken);
     }
 
@@ -26,7 +26,8 @@ public class TelegramAdapter implements MessagingChannel {
                     .text(text)
                     .build());
         } catch (TelegramApiException e) {
-            throw new RuntimeException(e);
+            System.err.println("Erro ao enviar mensagem no Telegram: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 }

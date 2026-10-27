@@ -1,16 +1,15 @@
-package com.example.projeto_longeva.LocalAI.Services;
+package com.example.projeto_longeva.ai.service;
 
-import com.example.projeto_longeva.LocalAI.LocalAiConfig;
+import com.example.projeto_longeva.ai.config.LocalAiConfig;
+import lombok.AllArgsConstructor;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.ObjectMapper;
 
 @Service
-public class LocalAIServices {
+@AllArgsConstructor
+public class LocalAIService {
     private final LocalAiConfig ollamaConfig;
-
-    public LocalAIServices(LocalAiConfig ollamaConfig) {
-        this.ollamaConfig = ollamaConfig;
-    }
 
     private final String prompt = """
             Você é um módulo de pré-processamento de linguagem natural.
@@ -22,7 +21,7 @@ public class LocalAIServices {
             Diretrizes:
             1. Extraia apenas: Intenção Principal, Entidades-chave e Parâmetros de Ação.
             2. Retorne o resultado estritamente em formato JSON em português brasileiro, sem explicações adicionais.
-            3. Se a mensagem for "oi" ou "olá" seguido de um "tudo bem" considere a intenção como "Saudação"
+            3. Se a mensagem for somente "oi" ou "olá" seguido de um "tudo bem", por exemplo, considere a intenção como "Saudação"
             
             Formato de Saída:
             {
@@ -37,8 +36,6 @@ public class LocalAIServices {
             "{{{mensagem_do_usuario}}}"
             """;
 
-
-
     public String chatOllama(String message) {
         return ollamaConfig
                 .ollamaChatModel()
@@ -46,5 +43,4 @@ public class LocalAIServices {
                         new Prompt(prompt + message).getUserMessage()
                 );
     }
-
 }
