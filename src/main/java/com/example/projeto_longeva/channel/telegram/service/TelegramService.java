@@ -1,5 +1,7 @@
 package com.example.projeto_longeva.channel.telegram.service;
 
+import com.example.projeto_longeva.ai.service.LocalAIService;
+import com.example.projeto_longeva.domain.contexto.model.Contexto;
 import com.example.projeto_longeva.domain.contexto.repository.ContextoRepository;
 import com.example.projeto_longeva.domain.contexto.service.ContextoService;
 import lombok.AllArgsConstructor;
@@ -16,6 +18,7 @@ import com.example.projeto_longeva.ai.service.GoogleAiService;
 @AllArgsConstructor
 public class TelegramService {
 
+    private final LocalAIService localAIService;
     private final UsuarioService usuarioService;
     private final MessagingChannel messagingChannel;
     private final GoogleAiService googleAiService;
@@ -56,8 +59,24 @@ public class TelegramService {
                 usuarioService.atualizar(usuario);
                 messagingChannel.sendText(chatId, "Cadastro concluído! Já pode conversar comigo à vontade.");
             }
-            case CONCLUIDO -> messagingChannel.sendText(chatId,
-                    googleAiService.chatGoogleGenai(texto));
+            case CONCLUIDO -> {
+
+                String jsonOllama = localAIService.chatOllama(texto);
+                System.out.println(jsonOllama);
+
+                // B. Salva as informações extraídas nas colunas JSON da tabela 'contexto' (FIFO de 10 posições)
+                contextoService.guardarContextoGeral(usuario.getChatId(), jsonOllama);
+
+                // C. Gera a resposta para o usuário utilizando o Gemini
+                String respostaIa = googleAiService.chatGoogleGenai(usuario, texto);
+
+                // D. Salva o histórico do diálogo (mensagem do usuário e da IA) na coluna 'chat'
+                contextoService.guardarMensagens(chatId, texto, respostaIa);
+
+                // E. Envia a resposta da IA para o Telegram
+                messagingChannel.sendText(chatId, respostaIa);
+            }
+
         }
     }
 
@@ -69,6 +88,10 @@ public class TelegramService {
         usuario.setNome(null);
         usuario.setTelefone(null);
         usuario.setEtapaCadastro(EtapaCadastro.AGUARDANDO_NOME);
+
+        if (usuario.getContexto() == null) {
+            usuario.setContexto(new Contexto());
+        }
 
         usuarioService.atualizar(usuario);
         messagingChannel.sendText(chatId, "Olá! Eu sou o assistente Longeva. Qual é o seu nome?");

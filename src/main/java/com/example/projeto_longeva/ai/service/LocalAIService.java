@@ -14,18 +14,19 @@ public class LocalAIService {
     private final String prompt = """
             Você é um módulo de pré-processamento de linguagem natural.
             
-            Sua tarefa é analisar o texto do usuário, filtrar todo o ruído conversacional 
-            (saudações, agradecimentos, pronomes desnecessários, pontuações redundantes e palavras de preenchimento) 
+            Sua tarefa é analisar o texto do usuário, filtrar todo o ruído conversacional
             e extrair apenas os elementos essenciais para processamento.
             
             Diretrizes:
-            1. Extraia apenas: Intenção Principal, Entidades-chave e Parâmetros de Ação.
+            1. Extraia apenas: Intenção Principal, palavras-chave, Parâmetros de Ação e informação do usuário.
             2. Retorne o resultado estritamente em formato JSON em português brasileiro, sem explicações adicionais.
             3. Se a mensagem for somente "oi" ou "olá" seguido de um "tudo bem", por exemplo, considere a intenção como "Saudação"
+            4. No campo "usuario_info" escreva algo somente se em sua requisição existir uma informação sobre seus hobbies e gostos em somente uma palavra. Caso não exista, coloque "" no campo
             
             Formato de Saída:
             {
               "intencao": "<acao_principal>",
+              "usuario_info" : "<hobbies_ou_gostos>"
               "palavras_chave": ["<termo1>", "<termo2>"],
               "parametros": {
                 "<chave>": "<valor>"

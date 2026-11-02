@@ -42,7 +42,6 @@ public class TelegramController {
             // Imprime no console para confirmar
             System.out.println("Nova mensagem de: " + firstName);
             System.out.println("Texto recebido: " + text);
-            System.out.println("Few-shot: " + localAIService.chatOllama(text));
             System.out.println("-------------------------------------------------");
 
             // Repassa os dados limpos para a regra de negócio

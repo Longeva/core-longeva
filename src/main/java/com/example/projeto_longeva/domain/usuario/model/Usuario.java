@@ -29,7 +29,7 @@ public class Usuario {
     @Enumerated(EnumType.STRING)
     private EtapaCadastro etapaCadastro;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "contexto_id")
-    private Contexto contexto_id;
+    private Contexto contexto;
 }
