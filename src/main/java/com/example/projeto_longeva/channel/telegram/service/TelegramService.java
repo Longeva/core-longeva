@@ -5,6 +5,7 @@ import com.example.projeto_longeva.domain.contexto.model.Contexto;
 import com.example.projeto_longeva.domain.contexto.repository.ContextoRepository;
 import com.example.projeto_longeva.domain.contexto.service.ContextoService;
 import lombok.AllArgsConstructor;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import com.example.projeto_longeva.channel.IncomingMessage;
@@ -24,6 +25,9 @@ public class TelegramService {
     private final GoogleAiService googleAiService;
     private final ContextoService contextoService;
 
+    // Executa em segundo plano: o controller devolve 200 OK ao Telegram sem esperar as IAs,
+    // o que evita que o Telegram reenvie a mesma mensagem por timeout.
+    @Async
     public void handle(IncomingMessage incomingMessage) {
         String chatId = incomingMessage.chatId();
         String texto = incomingMessage.text();

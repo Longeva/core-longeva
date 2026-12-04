@@ -44,7 +44,8 @@ public class TelegramController {
             System.out.println("Texto recebido: " + text);
             System.out.println("-------------------------------------------------");
 
-            // Repassa os dados limpos para a regra de negócio
+            // Repassa os dados limpos para a regra de negócio. O handle é @Async:
+            // o processamento segue em segundo plano e o 200 OK volta na hora.
             var incomingMessage = new IncomingMessage(chatId, firstName, text);
             telegramService.handle(incomingMessage);
 
