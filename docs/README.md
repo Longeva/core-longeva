@@ -29,4 +29,10 @@ O cabeçalho da ata traz o ano 2027 por erro de digitação; a sprint é de agos
 
 ## Validação com usuários ([validacao/](validacao/))
 
-Registros das rodadas de validação descritas na seção 5 do relatório final.
+Registros das rodadas de validação descritas na seção 5 do relatório final. O [relatório consolidado](validacao/README.md) reúne métricas, feedbacks e limitações das três rodadas.
+
+| Período | Documento |
+|---|---|
+| 09/2026 | [Rodada 1: testes internos com persona](validacao/relatorio-validacao_rodada-1_2026-09.md) |
+| 10/2026 | [Rodada 2: uso por idosos da família](validacao/relatorio-validacao_rodada-2_2026-10.md) |
+| 04/12/2026 | [Rodada 3: demonstração à banca](validacao/relatorio-validacao_rodada-3_2026-12-04.md) |
